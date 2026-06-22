@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #5b000a;
+  --color-secondary: #7a0d16;
+  --color-accent: #d8b36a;
+  --color-bg: #0f0f0f;
+  --color-surface: #171717;
+  --color-text: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-glow: #c11c18;
+
+  --font-display: "Playfair Display";
+  --font-body: "Inter";
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-glow: var(--color-glow);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3, h4,
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+/* Charred wood-grain divider — the signature motif */
+.ember-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-secondary) 20%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 80%,
+    transparent 100%
+  );
+  opacity: 0.45;
+}
+
+.ember-divider::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(0, 0, 0, 0.35) 6px,
+    rgba(0, 0, 0, 0.35) 7px
+  );
+}
+
+/* Selection */
+::selection {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 6px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
